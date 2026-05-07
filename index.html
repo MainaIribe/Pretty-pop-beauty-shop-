@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pretty Pop Beauty Shop</title>
+
+  <style>
+    body{
+      font-family: Arial;
+      background:#fff0f5;
+      padding:20px;
+    }
+
+    h1{
+      color:#e91e63;
+      text-align:center;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      margin-bottom:20px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    input, select, button{
+      padding:10px;
+      margin:5px;
+      width:100%;
+      border-radius:5px;
+      border:1px solid #ccc;
+    }
+
+    button{
+      background:#e91e63;
+      color:white;
+      border:none;
+      font-size:16px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+      background:white;
+    }
+
+    th, td{
+      border:1px solid #ddd;
+      padding:10px;
+      text-align:center;
+    }
+
+    th{
+      background:#e91e63;
+      color:white;
+    }
+
+    .total{
+      font-size:24px;
+      color:#e91e63;
+      text-align:center;
+      margin-top:20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Pretty Pop Beauty Shop</h1>
+
+<div class="card">
+
+<h2>Add Sale</h2>
+
+<select id="product">
+  <option value="Lip Gloss" data-price="110">Lip Gloss - 110 KES</option>
+  <option value="Foundation" data-price="460">Foundation - 460 KES</option>
+  <option value="Lipstick" data-price="120">Lipstick - 120 KES</option>
+  <option value="Eyelashes" data-price="60">Eyelashes - 60 KES</option>
+  <option value="Perfume Oil" data-price="95">Perfume Oil - 95 KES</option>
+</select>
+
+<input type="number" id="quantity" placeholder="Enter Quantity">
+
+<button onclick="addSale()">Save Sale</button>
+
+</div>
+
+<div class="card">
+
+<h2>Sales Records</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Quantity</th>
+      <th>Price</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+
+  <tbody id="salesTable"></tbody>
+</table>
+
+<div class="total">
+Total Sales: KES <span id="grandTotal">0</span>
+</div>
+
+</div>
+
+<script>
+
+let totalSales = 0;
+
+function addSale(){
+
+  let product = document.getElementById("product");
+  let productName = product.value;
+  let price = product.options[product.selectedIndex].dataset.price;
+
+  let quantity = document.getElementById("quantity").value;
+
+  if(quantity == ""){
+    alert("Please enter quantity");
+    return;
+  }
+
+  let total = price * quantity;
+
+  totalSales += total;
+
+  let table = document.getElementById("salesTable");
+
+  let row = `
+    <tr>
+      <td>${productName}</td>
+      <td>${quantity}</td>
+      <td>${price}</td>
+      <td>${total}</td>
+    </tr>
+  `;
+
+  table.innerHTML += row;
+
+  document.getElementById("grandTotal").innerText = totalSales;
+
+  document.getElementById("quantity").value = "";
+
+}
+
+</script>
+
+</body>
+  </html>
